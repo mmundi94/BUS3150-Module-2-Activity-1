@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protect the AI System — BUS3150</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── Variables ───────────────────────────────────────── */
+:root {
+  --bg: #F5F7FA;
+  --white: #FFFFFF;
+  --yellow: #FFE600;
+  --yellow-d: #E5CE00;
+  --yellow-bg: #FFFDE7;
+  --navy: #1A2744;
+  --slate: #334155;
+  --muted: #6B7A99;
+  --border: #E2E8F0;
+  --green: #16A34A;
+  --green-bg: #F0FDF4;
+  --green-bd: #BBF7D0;
+  --orange: #D97706;
+  --orange-bg: #FFFBEB;
+  --orange-bd: #FDE68A;
+  --red: #DC2626;
+  --red-bg: #FEF2F2;
+  --red-bd: #FECACA;
+  --blue: #2563EB;
+  --blue-bg: #EFF6FF;
+  --blue-bd: #BFDBFE;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 8px rgba(0,0,0,0.07);
+  --shadow-md: 0 4px 28px rgba(0,0,0,0.10);
+}
+
+/* ─── Reset ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--slate);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ─── Header ──────────────────────────────────────────── */
+.site-header {
+  background: var(--navy);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.hdr-left { display: flex; flex-direction: column; gap: 2px; }
+.hdr-brand { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--yellow); }
+.hdr-course { font-size: 11px; color: rgba(255,255,255,0.5); font-family: 'DM Mono', monospace; }
+.hdr-title { font-size: 13px; color: rgba(255,255,255,0.7); font-weight: 600; }
+
+/* ─── Wrapper ─────────────────────────────────────────── */
+.main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+/* ─── Welcome ─────────────────────────────────────────── */
+#welcome { animation: fadeIn 0.5s ease; }
+.wc-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.wc-top {
+  background: var(--navy);
+  padding: 44px 44px 36px;
+  position: relative;
+}
+.wc-top::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 4px;
+  background: var(--yellow);
+}
+.wc-pill {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+}
+.wc-h1 { font-size: 30px; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 8px; }
+.wc-sub { font-size: 15px; color: rgba(255,255,255,0.65); }
+.wc-body { padding: 36px 44px; }
+.scenario-block {
+  border-left: 4px solid var(--yellow);
+  padding: 18px 20px;
+  background: var(--bg);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-bottom: 28px;
+}
+.scenario-block .sb-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.scenario-block p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--slate);
+}
+.asset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.ag-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+.ag-icon { font-size: 24px; flex-shrink: 0; }
+.ag-label { font-size: 13px; font-weight: 700; color: var(--navy); }
+.ag-desc { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.meta-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.meta-chip {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13px; color: var(--muted);
+}
+.meta-chip .mc-icon { font-size: 15px; }
+.btn-start {
+  background: var(--yellow);
+  color: var(--navy);
+  border: none;
+  border-radius: var(--radius);
+  padding: 16px 32px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-start:hover { background: var(--yellow-d); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(255,230,0,0.35); }
+
+/* ─── Sim screen ──────────────────────────────────────── */
+#sim { animation: fadeIn 0.4s ease; }
+
+/* Score tracker strip */
+.score-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 12px 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.ss-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.ss-blocks { display: flex; gap: 6px; align-items: center; }
+.ss-block {
+  width: 36px; height: 10px;
+  border-radius: 5px;
+  background: var(--border);
+  transition: background 0.4s, transform 0.2s;
+}
+.ss-block.strong { background: var(--green); }
+.ss-block.moderate { background: var(--blue); }
+.ss-block.limited { background: var(--orange); }
+.ss-block.weak { background: var(--red); }
+.ss-total { font-size: 16px; font-weight: 800; color: var(--navy); font-family: 'DM Mono', monospace; }
+
+/* Stage stepper */
+.stepper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+.st-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.st-circle {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 2.5px solid var(--border);
+  background: var(--white);
+  color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 14px;
+  transition: all 0.3s;
+  position: relative;
+}
+.st-node.active .st-circle {
+  border-color: transparent;
+  background: var(--yellow);
+  color: var(--navy);
+  box-shadow: 0 0 0 5px rgba(255,230,0,0.18);
+}
+.st-node.done .st-circle {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: white;
+}
+.st-node.done .st-circle::after {
+  content: '✓';
+  font-size: 16px;
+}
+.st-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  max-width: 76px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.st-node.active .st-name { color: var(--navy); }
+.st-node.done .st-name { color: var(--slate); }
+.st-line {
+  flex: 1 1 auto;
+  height: 2.5px;
+  background: var(--border);
+  margin-top: 18px;
+  max-width: 100px;
+  min-width: 30px;
+  transition: background 0.4s;
+}
+.st-line.done { background: var(--navy); }
+
+/* Stage card */
+.stage-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* Stage card top */
+.sc-top {
+  padding: 28px 32px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.asset-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.sc-headline {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+.sc-context {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.75;
+  background: var(--bg);
+  border-left: 3px solid var(--border);
+  padding: 14px 16px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.sc-stake {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--orange);
+  background: var(--orange-bg);
+  border: 1px solid var(--orange-bd);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+/* Options */
+.sc-options { padding: 22px 32px 4px; }
+.sc-opt-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.opt-list { display: flex; flex-direction: column; gap: 9px; }
+.opt-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  background: var(--white);
+}
+.opt-row:hover { border-color: #94A3B8; background: var(--bg); }
+.opt-row.selected { border-color: var(--navy); background: #F8F9FC; }
+.opt-row.locked { opacity: 0.48; cursor: default; pointer-events: none; }
+.opt-row.locked.selected { opacity: 1; }
+.opt-radio {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.opt-row.selected .opt-radio { border-color: var(--navy); background: var(--navy); }
+.opt-row.selected .opt-radio::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: white; }
+.opt-icon { font-size: 20px; flex-shrink: 0; }
+.opt-text { flex: 1; }
+.opt-name { font-size: 14px; font-weight: 700; color: var(--navy); }
+.opt-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* Submit area */
+.sc-submit {
+  padding: 16px 32px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.btn-apply {
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 13px 26px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  opacity: 0.35;
+  pointer-events: none;
+}
+.btn-apply.on { opacity: 1; pointer-events: all; }
+.btn-apply.on:hover { background: #0F1C35; transform: translateY(-1px); }
+.apply-hint { font-size: 13px; color: var(--muted); }
+
+/* Consequence card */
+.conseq-card {
+  margin: 0 32px 24px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  animation: slideDown 0.35s ease;
+  border: 1.5px solid var(--border);
+}
+.conseq-card.strong { border-color: var(--green-bd); }
+.conseq-card.moderate { border-color: var(--blue-bd); }
+.conseq-card.limited { border-color: var(--orange-bd); }
+.conseq-card.weak { border-color: var(--red-bd); }
+.cq-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 18px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.conseq-card.strong .cq-head { background: var(--green-bg); color: var(--green); }
+.conseq-card.moderate .cq-head { background: var(--blue-bg); color: var(--blue); }
+.conseq-card.limited .cq-head { background: var(--orange-bg); color: var(--orange); }
+.conseq-card.weak .cq-head { background: var(--red-bg); color: var(--red); }
+.cq-body {
+  padding: 16px 18px;
+  background: var(--white);
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--slate);
+}
+.cq-principle {
+  margin-top: 12px;
+  padding: 11px 14px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  font-family: 'DM Mono', monospace;
+  line-height: 1.55;
+}
+.cq-principle::before { content: '📌 '; }
+
+/* Next button */
+.sc-next { padding: 0 32px 32px; display: flex; justify-content: flex-end; }
+.btn-next {
+  background: var(--yellow);
+  color: var(--navy);
+  border: none;
+  border-radius: var(--radius);
+  padding: 14px 28px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex; align-items: center; gap: 8px;
+}
+.btn-next:hover { background: var(--yellow-d); transform: translateY(-1px); }
+
+/* ─── Dashboard ───────────────────────────────────────── */
+#dash { animation: fadeIn 0.5s ease; }
+.dash-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.dash-top {
+  background: var(--navy);
+  padding: 44px 44px 40px;
+  text-align: center;
+  position: relative;
+}
+.dash-top::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 4px;
+  background: var(--yellow);
+}
+.dt-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 20px;
+}
+.dt-ring {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: var(--yellow);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+}
+.dtr-n { font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1; }
+.dtr-d { font-size: 13px; font-weight: 600; color: var(--navy); opacity: 0.65; }
+.dt-verdict {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.dt-verdict.strong { color: #6EE7B7; }
+.dt-verdict.moderate { color: #93C5FD; }
+.dt-verdict.weak { color: #FCA5A5; }
+.dt-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.62);
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+
+.dash-body { padding: 0; }
+.dash-sec { padding: 28px 40px; border-bottom: 1px solid var(--border); }
+.dash-sec:last-child { border-bottom: none; }
+.dash-sec-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+/* Decision review */
+.review-list { display: flex; flex-direction: column; gap: 10px; }
+.rv-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.rv-icon {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.rv-body { flex: 1; }
+.rv-stage { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.rv-choice { font-size: 14px; font-weight: 700; color: var(--navy); margin-top: 2px; }
+.rv-impact { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.rv-badge {
+  flex-shrink: 0;
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+}
+.rv-badge.strong { background: var(--green-bg); }
+.rv-badge.moderate { background: var(--blue-bg); }
+.rv-badge.limited { background: var(--orange-bg); }
+.rv-badge.weak { background: var(--red-bg); }
+
+/* Protection architecture grid */
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.arch-item {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+}
+.arch-item.yes { border-left-color: var(--green); }
+.arch-item.partial { border-left-color: var(--blue); }
+.arch-item.no { border-left-color: var(--red-bd); }
+.ai-icon { font-size: 20px; margin-bottom: 6px; }
+.ai-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.ai-value { font-size: 13px; color: var(--slate); margin-top: 4px; line-height: 1.5; }
+
+.btn-restart {
+  display: block;
+  width: 100%;
+  background: var(--bg);
+  color: var(--navy);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-top: 4px;
+}
+.btn-restart:hover { border-color: var(--navy); background: var(--navy); color: white; }
+
+/* ─── Animations ──────────────────────────────────────── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ─── Responsive ──────────────────────────────────────── */
+@media (max-width: 620px) {
+  .main { padding: 24px 12px 60px; }
+  .wc-top, .wc-body { padding: 28px 22px; }
+  .sc-top { padding: 20px 20px 18px; }
+  .sc-options { padding: 18px 20px 4px; }
+  .sc-submit { padding: 14px 20px 20px; }
+  .conseq-card { margin: 0 20px 20px; }
+  .sc-next { padding: 0 20px 24px; }
+  .asset-grid { grid-template-columns: 1fr; }
+  .st-name { display: none; }
+  .st-line { max-width: 40px; }
+  .dash-top { padding: 32px 24px 28px; }
+  .dash-sec { padding: 22px 24px; }
+  .arch-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Site Header -->
+<header class="site-header">
+  <div class="hdr-left">
+    <div class="hdr-brand">Nexford University</div>
+    <div class="hdr-course">BUS3150 · Digital IP &amp; AI Law</div>
+  </div>
+  <div class="hdr-title">Protect the AI System</div>
+</header>
+
+<div class="main">
+
+  <!-- ════════════════ WELCOME ════════════════ -->
+  <div id="welcome">
+    <div class="wc-card">
+      <div class="wc-top">
+        <div class="wc-pill">Your Role: AI Product Manager</div>
+        <h1 class="wc-h1">Protect the AI System</h1>
+        <div class="wc-sub">An Intellectual Property Decision Simulation · BUS3150</div>
+      </div>
+      <div class="wc-body">
+        <div class="scenario-block">
+          <div class="sb-label">Business Scenario</div>
+          <p>You are the AI Product Manager at <strong>RetailTech Inc.</strong>, a mid-size retail technology company. Your team has just completed an AI-powered recommendation engine that has increased customer checkout values by 15%, representing a $5 million development investment.<br><br>
+          A competitor is now hiring aggressively from your engineering team. The board wants to know how the company's AI assets will be legally protected. You must make four critical protection decisions — each covering a different asset type within the system.</p>
+        </div>
+
+        <div class="asset-grid">
+          <div class="ag-item">
+            <div class="ag-icon">💻</div>
+            <div>
+              <div class="ag-label">Stage 1: Source Code</div>
+              <div class="ag-desc">Protecting written code files</div>
+            </div>
+          </div>
+          <div class="ag-item">
+            <div class="ag-icon">⚙️</div>
+            <div>
+              <div class="ag-label">Stage 2: Algorithm Logic</div>
+              <div class="ag-desc">Protecting prediction formulas</div>
+            </div>
+          </div>
+          <div class="ag-item">
+            <div class="ag-icon">👥</div>
+            <div>
+              <div class="ag-label">Stage 3: Employee Access</div>
+              <div class="ag-desc">Protecting knowledge in people</div>
+            </div>
+          </div>
+          <div class="ag-item">
+            <div class="ag-icon">🏛️</div>
+            <div>
+              <div class="ag-label">Stage 4: IP Strategy</div>
+              <div class="ag-desc">Building the full protection plan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-row">
+          <div class="meta-chip"><span class="mc-icon">⏱️</span> 5–7 minutes</div>
+          <div class="meta-chip"><span class="mc-icon">📊</span> 4 decision stages</div>
+          <div class="meta-chip"><span class="mc-icon">🎯</span> Protection score out of 12</div>
+        </div>
+
+        <button class="btn-start" onclick="startSim()">Begin Simulation <span>→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ SIM ════════════════ -->
+  <div id="sim" style="display:none">
+
+    <!-- Score strip -->
+    <div class="score-strip">
+      <span class="ss-label">Protection Score</span>
+      <div class="ss-blocks">
+        <div class="ss-block" id="ssb-0"></div>
+        <div class="ss-block" id="ssb-1"></div>
+        <div class="ss-block" id="ssb-2"></div>
+        <div class="ss-block" id="ssb-3"></div>
+      </div>
+      <span class="ss-total" id="ss-total">0 / 12</span>
+    </div>
+
+    <!-- Stepper -->
+    <div class="stepper">
+      <div class="st-node active" id="stn-0">
+        <div class="st-circle" id="stc-0">1</div>
+        <div class="st-name">Source Code</div>
+      </div>
+      <div class="st-line" id="stl-0"></div>
+      <div class="st-node" id="stn-1">
+        <div class="st-circle" id="stc-1">2</div>
+        <div class="st-name">Algorithm</div>
+      </div>
+      <div class="st-line" id="stl-1"></div>
+      <div class="st-node" id="stn-2">
+        <div class="st-circle" id="stc-2">3</div>
+        <div class="st-name">Access Control</div>
+      </div>
+      <div class="st-line" id="stl-2"></div>
+      <div class="st-node" id="stn-3">
+        <div class="st-circle" id="stc-3">4</div>
+        <div class="st-name">IP Strategy</div>
+      </div>
+    </div>
+
+    <!-- Stage card (rendered by JS) -->
+    <div id="stage-card"></div>
+
+  </div>
+
+  <!-- ════════════════ DASH ════════════════ -->
+  <div id="dash" style="display:none"></div>
+
+</div><!-- /main -->
+
+<script>
+// ──────────────────────────────────────────────────────────────
+// STATE
+// ──────────────────────────────────────────────────────────────
+const state = {
+  stage: 0,
+  scores: [null, null, null, null],
+  choices: [null, null, null, null],
+  tiers:   [null, null, null, null],
+  selected: null,
+  submitted: false
+};
+
+// ──────────────────────────────────────────────────────────────
+// DATA
+// ──────────────────────────────────────────────────────────────
+const STAGES = [
+  {
+    assetIcon: '💻',
+    assetLabel: 'Source Code',
+    assetBg: '#EFF6FF',
+    assetColor: '#2563EB',
+    headline: 'How will you protect the recommendation engine\'s source code?',
+    context: 'Your development team has just finished 18 months of work on the RetailAI recommendation engine — written in Python and stored in a private code repository. The $5M investment now lives in those files. A competitor is actively recruiting from your engineering team.',
+    stake: 'At stake: The written Python code files and their implementation',
+    options: [
+      { icon: '©️', name: 'Copyright only',                    desc: 'Rely on automatic copyright protection — code is protected the moment it is written and saved.' },
+      { icon: '📋', name: 'File a software patent',            desc: 'Apply for a patent to prevent competitors from building a similar AI recommendation system.' },
+      { icon: '🔐', name: 'Copyright + compiled obfuscation',  desc: 'Register copyright and compile/obfuscate distributed code to prevent reverse engineering.' },
+      { icon: '🔒', name: 'Trade secret + access restrictions', desc: 'Designate source code as a trade secret and restrict which employees can access or receive the files.' }
+    ],
+    scores: [1, 0, 3, 2],
+    conseqs: [
+      {
+        tier: 'limited',
+        title: 'Partial Protection — Logic Still Exposed',
+        body: 'Copyright automatically protects your written code from direct copying. However, it does not protect the underlying logic, mathematical formulas, or algorithmic method inside the code. A competitor who studies your Python files, understands the weighting system, and rewrites it in a different language has not violated your copyright. The logic is legally free to use.',
+        principle: 'Copyright protects the written expression of code — not the idea, logic, or function it contains.'
+      },
+      {
+        tier: 'weak',
+        title: 'Patent Application Would Likely Fail',
+        body: 'Software patents require proving a specific, novel technical improvement to computer function — not just a business application of AI. A claim like "uses AI to recommend products" is considered an abstract idea and would be rejected. To qualify, you would need to demonstrate something like "reduces GPU memory consumption by 40%" — a concrete technical advancement.',
+        principle: 'Patents require proving a novel technical improvement to computer function — abstract AI applications are not patentable.'
+      },
+      {
+        tier: 'strong',
+        title: 'Layered Legal and Operational Defense',
+        body: 'Combining copyright with code obfuscation is a strong multi-layer strategy. Copyright creates legal recourse if the code is directly copied. Compiling and obfuscating the distributed output makes reverse engineering significantly harder in practice. This is how leading software companies protect proprietary products from both legal copying and technical analysis.',
+        principle: 'Legal protections (copyright) combined with operational controls (obfuscation) create a layered defense that addresses different attack vectors.'
+      },
+      {
+        tier: 'moderate',
+        title: 'Trade Secret Foundation Established',
+        body: 'Designating code as a trade secret and restricting access is a valid strategy — but it requires active, ongoing maintenance. If source files are later distributed externally or leaked publicly, trade secret status is permanently lost. This approach should be paired with signed NDAs and activity monitoring to create a complete operational control stack.',
+        principle: 'Trade secret protection requires continuous reasonable measures — restricting access is the foundation, but NDAs and monitoring complete the framework.'
+      }
+    ]
+  },
+  {
+    assetIcon: '⚙️',
+    assetLabel: 'Algorithm Logic',
+    assetBg: '#FFF7ED',
+    assetColor: '#D97706',
+    headline: 'How will you protect the algorithm\'s core prediction formula?',
+    context: 'The engine\'s real competitive advantage is its proprietary weighted scoring formula — a unique combination of purchase history signals, seasonal behavioral patterns, and real-time browsing signals. Code copyright does not cover mathematical logic. A former data scientist could reconstruct this formula from memory without ever touching a source file.',
+    stake: 'At stake: Prediction formulas, model logic, optimization techniques, and recommendation patterns',
+    options: [
+      { icon: '©️', name: 'Rely on copyright',          desc: 'The formula is embedded in copyright-protected code — that protection extends to the logic inside it.' },
+      { icon: '📋', name: 'File a narrow patent',        desc: 'Apply for a patent claiming the formula delivers a specific technical improvement to computing performance.' },
+      { icon: '🔒', name: 'Trade secret + formal NDAs',  desc: 'Classify the formula as a trade secret and require signed NDAs from every person who accesses the logic.' },
+      { icon: '📢', name: 'Publish to establish prior art', desc: 'Publish the formula publicly to create prior art, preventing competitors from patenting it first.' }
+    ],
+    scores: [0, 1, 3, 0],
+    conseqs: [
+      {
+        tier: 'weak',
+        title: 'Algorithm Logic Remains Unprotected',
+        body: 'This is a critical and common misconception. Copyright protects the written expression of code — not the mathematical formulas, model weights, or algorithmic logic contained within it. A competitor who reads your code, understands the prediction formula, and rebuilds it using different code has not violated your copyright. The underlying logic is legally unprotected.',
+        principle: 'Copyright does not extend to algorithm logic, mathematical formulas, or the underlying method — only the specific written code expressing it.'
+      },
+      {
+        tier: 'limited',
+        title: 'Patent Possible — But Difficult to Obtain',
+        body: 'A patent specifically on algorithm logic is theoretically available, but the standard is extremely high. You must prove the formula delivers a specific technical improvement to computer hardware or software function — not just a better business outcome. "Increases checkout value by 15%" is a business result. "Reduces model inference latency by 40% through a novel architecture" might qualify.',
+        principle: 'Software patents require proving a novel, specific technical improvement to computing — business performance improvements alone are not sufficient.'
+      },
+      {
+        tier: 'strong',
+        title: 'Algorithm Protected as Trade Secret',
+        body: 'Trade secret designation is the most effective available protection for proprietary algorithm logic. Unlike a patent, it does not require publishing how the formula works and has no expiration date. The key requirement: active, ongoing operational controls must be maintained — NDAs with all parties who access the logic, role-based access restrictions, and activity monitoring.',
+        principle: 'Trade secrets protect confidential business information of economic value and remain protected indefinitely as long as active, reasonable measures are maintained.'
+      },
+      {
+        tier: 'weak',
+        title: 'Trade Secret Protection Permanently Destroyed',
+        body: 'Publishing the formula destroys trade secret eligibility instantly and permanently. Once in the public domain, any company can legally use it. Prior art only prevents others from patenting the same formula — it does not stop them from freely using it. This decision eliminates your most powerful and durable protection mechanism while gaining very little in return.',
+        principle: 'Trade secret protection is instantly and permanently lost if the protected information is voluntarily made public.'
+      }
+    ]
+  },
+  {
+    assetIcon: '👥',
+    assetLabel: 'Employee Access',
+    assetBg: '#F0FDF4',
+    assetColor: '#16A34A',
+    headline: 'What operational controls will you implement for your AI development team?',
+    context: 'Three senior data scientists have full visibility into the complete recommendation engine — model architecture, training methodology, hyperparameter choices, and optimization techniques. One has received a formal offer from a direct competitor. Your AI assets exist not just in code repositories, but in the knowledge your engineers carry.',
+    stake: 'At stake: Model logic, training methods, recommendation patterns, and optimization techniques carried by employees',
+    options: [
+      { icon: '🤝', name: 'No changes needed',               desc: 'Employees signed general confidentiality agreements at onboarding — those are sufficient protection.' },
+      { icon: '🔑', name: 'Access restrictions + formal NDAs', desc: 'Restrict access to role-specific components and require NDAs specifically covering AI system assets.' },
+      { icon: '🧩', name: 'Segment the development team',    desc: 'Divide the algorithm into isolated modules — no single developer has complete visibility into the full system.' },
+      { icon: '🛡️', name: 'NDAs + segmentation + monitoring', desc: 'Combine all three: formal NDAs, segmented access across modules, and activity monitoring across all AI components.' }
+    ],
+    scores: [0, 2, 2, 3],
+    conseqs: [
+      {
+        tier: 'weak',
+        title: 'Significant Legal and Operational Exposure',
+        body: 'General confidentiality clauses signed at hiring rarely cover specific AI assets with trade secret designation. Without formal NDAs, documented access controls, and activity logs, there is no legal framework to prevent an employee from leveraging their knowledge of the algorithm at a competitor. You would have no actionable legal recourse if that happens.',
+        principle: 'Operational controls — access restrictions, NDAs, and activity monitoring — are required to maintain trade secret status and establish legal accountability.'
+      },
+      {
+        tier: 'moderate',
+        title: 'Solid Legal and Access Foundation',
+        body: 'Role-based access control limits each person\'s exposure to only the components they work on directly, reducing what any individual can take with them. Formal NDAs for AI assets create specific legal liability for unauthorized disclosure of designated trade secrets. This is a solid foundation — though adding team segmentation would further limit each person\'s complete knowledge of the system.',
+        principle: 'Non-disclosure agreements combined with role-based access restrictions create both legal accountability and practical information barriers.'
+      },
+      {
+        tier: 'moderate',
+        title: 'Knowledge Fragmentation Applied',
+        body: 'Segmented development is highly effective: by ensuring no single developer has complete visibility into the full algorithm, you prevent any one person from reconstructing the entire system for a competitor. Even if an employee leaves and joins a rival, they can only replicate their own module — not the full system. This is especially powerful for complex AI architectures.',
+        principle: 'Segmented development ensures no individual employee holds complete knowledge of the full proprietary AI system — limiting the damage from any single departure.'
+      },
+      {
+        tier: 'strong',
+        title: 'Full Operational Control Stack Established',
+        body: 'Layered operational controls provide the most comprehensive protection: NDAs establish legal liability for disclosing designated assets, segmentation limits what any individual can know and reconstruct, and activity monitoring creates an audit trail that deters leaks and provides forensic evidence if one occurs. This is the complete operational control framework for protecting high-value AI trade secrets.',
+        principle: 'Organizations combine legal controls (NDAs) with operational controls — access restriction, segmentation, and activity monitoring — because each layer addresses different vulnerabilities.'
+      }
+    ]
+  },
+  {
+    assetIcon: '🏛️',
+    assetLabel: 'IP Strategy',
+    assetBg: '#EFF6FF',
+    assetColor: '#2563EB',
+    headline: 'Which IP protection strategy will you present to the board?',
+    context: 'The board has approved $8 million in additional AI development following the engine\'s commercial success. They want a formal IP protection strategy covering all AI system assets: model logic, training methods, recommendation patterns, prediction formulas, and optimization techniques. This is your opportunity to define the company\'s complete intellectual property posture.',
+    stake: 'At stake: The full AI system IP portfolio and long-term competitive advantage',
+    options: [
+      { icon: '📋', name: 'Patent-first strategy',       desc: 'File patents on the most valuable algorithms and publish technical specifications to establish legal monopoly rights.' },
+      { icon: '🛡️', name: 'Layered protection strategy',  desc: 'Copyright all code + designate algorithms as trade secrets + implement full operational controls (NDAs, access restrictions, segmentation, monitoring).' },
+      { icon: '🤫', name: 'Internal secrecy only',        desc: 'Maintain strict internal secrecy without formal IP designations or documented legal protection measures.' },
+      { icon: '📝', name: 'NDA-only strategy',            desc: 'Use comprehensive NDAs with all employees, contractors, and partners as the sole IP protection mechanism.' }
+    ],
+    scores: [1, 3, 0, 1],
+    conseqs: [
+      {
+        tier: 'limited',
+        title: 'Patent Strategy Has Critical Trade-offs',
+        body: 'Filing patents creates a 20-year monopoly on specific technical inventions — but the process requires publishing detailed technical specifications of how the algorithm works. This publication permanently destroys trade secret protection for the same assets. You also need to clear the high bar of demonstrating a novel technical improvement to computing function for each algorithm, which most recommendation engine logic would not meet.',
+        principle: 'Patent filing requires public disclosure of the invention — which permanently eliminates trade secret protection for those same assets.'
+      },
+      {
+        tier: 'strong',
+        title: 'Comprehensive Protection Architecture',
+        body: 'This is the recommended layered approach. Copyright covers written code files from direct copying. Trade secret designation protects algorithm logic, formulas, and training methods without requiring any public disclosure. Operational controls — NDAs, access restrictions, segmented development, and activity monitoring — enforce both designations and create an audit trail. Each protection layer covers what the others cannot handle alone.',
+        principle: 'Organizations often combine copyright, trade secret designation, and operational controls because no single legal mechanism is sufficient to cover all AI system assets.'
+      },
+      {
+        tier: 'weak',
+        title: 'No Legal IP Protection Established',
+        body: 'Informal secrecy has no standing in IP law. Without trade secret designation and documented reasonable protective measures, courts will not recognize your assets as legally protected. If an employee reconstructs the algorithm for a competitor, you have no IP ownership claim to assert. If a competitor independently develops the same formula, you cannot establish any legal priority.',
+        principle: 'Trade secret protection requires documented, active measures — informal secrecy alone does not establish legal IP rights or provide legal recourse.'
+      },
+      {
+        tier: 'limited',
+        title: 'Contractual Coverage Only — IP Gaps Remain',
+        body: 'NDAs are a valuable operational control that create contractual liability for specific disclosures by named parties. However, they do not establish IP ownership rights, do not protect against independent development by competitors who were never parties to your agreements, and cannot substitute for copyright registration or formal trade secret designation. NDAs complement a legal IP strategy — they cannot replace it.',
+        principle: 'Non-disclosure agreements are an operational control that complement IP law — they cannot substitute for copyright or trade secret designations.'
+      }
+    ]
+  }
+];
+
+// ──────────────────────────────────────────────────────────────
+// HELPERS
+// ──────────────────────────────────────────────────────────────
+const TIER_ICONS  = { strong: '✅', moderate: '🔵', limited: '⚠️', weak: '❌' };
+const TIER_LABELS = { strong: 'Strong Coverage', moderate: 'Moderate Coverage', limited: 'Limited Coverage', weak: 'Insufficient Coverage' };
+
+function totalScore() {
+  return state.scores.reduce((s, v) => s + (v !== null ? v : 0), 0);
+}
+
+// ──────────────────────────────────────────────────────────────
+// START
+// ──────────────────────────────────────────────────────────────
+function startSim() {
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('sim').style.display = 'block';
+  renderStage();
+}
+
+// ──────────────────────────────────────────────────────────────
+// UPDATE STEPPER + STRIP
+// ──────────────────────────────────────────────────────────────
+function updateUI() {
+  // Stepper
+  for (let i = 0; i < 4; i++) {
+    const node = document.getElementById('stn-' + i);
+    const circ = document.getElementById('stc-' + i);
+    node.className = 'st-node';
+    if (i < state.stage)      { node.classList.add('done'); circ.textContent = ''; }
+    else if (i === state.stage){ node.classList.add('active'); circ.textContent = i + 1; }
+    else                       { circ.textContent = i + 1; }
+    if (i < 3) {
+      document.getElementById('stl-' + i).className = 'st-line' + (i < state.stage ? ' done' : '');
+    }
+  }
+  // Score strip blocks
+  for (let i = 0; i < 4; i++) {
+    const blk = document.getElementById('ssb-' + i);
+    blk.className = 'ss-block' + (state.tiers[i] ? ' ' + state.tiers[i] : '');
+  }
+  document.getElementById('ss-total').textContent = totalScore() + ' / 12';
+}
+
+// ──────────────────────────────────────────────────────────────
+// RENDER STAGE
+// ──────────────────────────────────────────────────────────────
+function renderStage() {
+  updateUI();
+  state.selected = null;
+  state.submitted = false;
+  const s = STAGES[state.stage];
+
+  let optHTML = '';
+  s.options.forEach((o, i) => {
+    optHTML += `
+      <div class="opt-row" id="opt-${i}" onclick="pickOpt(${i})">
+        <div class="opt-radio" id="rad-${i}"></div>
+        <div class="opt-icon">${o.icon}</div>
+        <div class="opt-text">
+          <div class="opt-name">${o.name}</div>
+          <div class="opt-desc">${o.desc}</div>
+        </div>
+      </div>`;
+  });
+
+  document.getElementById('stage-card').innerHTML = `
+    <div class="stage-card">
+      <div class="sc-top">
+        <div class="asset-badge" style="background:${s.assetBg};color:${s.assetColor}">
+          ${s.assetIcon} ${s.assetLabel}
+        </div>
+        <h2 class="sc-headline">${s.headline}</h2>
+        <div class="sc-context">${s.context}</div>
+        <div class="sc-stake">⚠️ ${s.stake}</div>
+      </div>
+      <div class="sc-options">
+        <div class="sc-opt-label">Select a protection strategy</div>
+        <div class="opt-list">${optHTML}</div>
+      </div>
+      <div class="sc-submit">
+        <button class="btn-apply" id="btn-apply" onclick="submitStage()">Apply Strategy</button>
+        <span class="apply-hint" id="apply-hint">Select an option to continue</span>
+      </div>
+    </div>`;
+}
+
+// ──────────────────────────────────────────────────────────────
+// PICK OPTION
+// ──────────────────────────────────────────────────────────────
+function pickOpt(i) {
+  if (state.submitted) return;
+  state.selected = i;
+  for (let j = 0; j < 4; j++) {
+    document.getElementById('opt-' + j).classList.toggle('selected', j === i);
+  }
+  const btn = document.getElementById('btn-apply');
+  btn.classList.add('on');
+  document.getElementById('apply-hint').style.display = 'none';
+}
+
+// ──────────────────────────────────────────────────────────────
+// SUBMIT STAGE
+// ──────────────────────────────────────────────────────────────
+function submitStage() {
+  if (state.selected === null || state.submitted) return;
+  state.submitted = true;
+
+  const si  = state.stage;
+  const ci  = state.selected;
+  const s   = STAGES[si];
+  const con = s.conseqs[ci];
+
+  state.scores[si] = s.scores[ci];
+  state.choices[si] = ci;
+  state.tiers[si]   = con.tier;
+
+  // Lock all options
+  for (let j = 0; j < 4; j++) {
+    document.getElementById('opt-' + j).classList.add('locked');
+  }
+
+  // Hide submit row
+  document.getElementById('btn-apply').style.display = 'none';
+  document.getElementById('apply-hint').style.display = 'none';
+
+  // Build consequence card
+  const cc = document.createElement('div');
+  cc.className = 'conseq-card ' + con.tier;
+  cc.innerHTML = `
+    <div class="cq-head">
+      <span>${TIER_ICONS[con.tier]}</span> ${TIER_LABELS[con.tier]} — ${con.title}
+    </div>
+    <div class="cq-body">
+      ${con.body}
+      <div class="cq-principle">${con.principle}</div>
+    </div>`;
+
+  const card = document.querySelector('.stage-card');
+  const submitEl = document.querySelector('.sc-submit');
+  card.insertBefore(cc, submitEl);
+
+  // Next / finish button
+  const isLast = si === 3;
+  const nextDiv = document.createElement('div');
+  nextDiv.className = 'sc-next';
+  nextDiv.innerHTML = isLast
+    ? `<button class="btn-next" onclick="showDash()">View IP Protection Report →</button>`
+    : `<button class="btn-next" onclick="nextStage()">Continue to Stage ${si + 2} →</button>`;
+  card.appendChild(nextDiv);
+
+  // Update UI strip
+  updateUI();
+}
+
+// ──────────────────────────────────────────────────────────────
+// NEXT STAGE
+// ──────────────────────────────────────────────────────────────
+function nextStage() {
+  state.stage++;
+  renderStage();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ──────────────────────────────────────────────────────────────
+// DASHBOARD
+// ──────────────────────────────────────────────────────────────
+function showDash() {
+  document.getElementById('sim').style.display = 'none';
+
+  const total = totalScore();
+  let verdict, vClass, vDesc;
+  if (total >= 10) {
+    verdict = 'Strong Protection Strategy';
+    vClass  = 'strong';
+    vDesc   = 'You identified the layered protection approach as the most effective architecture. By combining copyright for written code, trade secret designation for algorithm logic, and operational controls — NDAs, segmented access, and activity monitoring — you built a comprehensive IP defense strategy. This reflects how leading AI companies protect their most valuable assets.';
+  } else if (total >= 6) {
+    verdict = 'Moderate Protection Strategy';
+    vClass  = 'moderate';
+    vDesc   = 'You applied some effective controls but left gaps in your protection architecture. The most common gap: relying on copyright without recognizing its limits for algorithm logic, or using operational controls without formal trade secret designation. Strong IP protection requires both legal designations and active operational measures working together.';
+  } else {
+    verdict = 'Weak Protection Strategy';
+    vClass  = 'weak';
+    vDesc   = 'Your strategy has significant vulnerabilities. Copyright alone cannot protect algorithm logic or prediction formulas. Patents require proving a specific technical improvement to computing function — not just a business benefit. Without trade secret designation and operational controls, valuable AI assets remain legally exposed even if practically kept secret.';
+  }
+
+  // Review rows
+  let reviewHTML = '';
+  STAGES.forEach((s, i) => {
+    const ci  = state.choices[i];
+    const tier = state.tiers[i];
+    const con  = s.conseqs[ci];
+    reviewHTML += `
+      <div class="rv-row">
+        <div class="rv-icon">${s.assetIcon}</div>
+        <div class="rv-body">
+          <div class="rv-stage">Stage ${i+1} — ${s.assetLabel}</div>
+          <div class="rv-choice">${s.options[ci].name}</div>
+          <div class="rv-impact">${con.title}</div>
+        </div>
+        <div class="rv-badge ${tier}">${TIER_ICONS[tier]}</div>
+      </div>`;
+  });
+
+  // Derive protection architecture
+  const c = state.choices;
+  const hasCopyright   = c[0] === 0 || c[0] === 2;
+  const hasTradeSec    = c[1] === 2 || c[3] === 1;
+  const hasNDA         = c[2] === 1 || c[2] === 3;
+  const hasSegment     = c[2] === 2 || c[2] === 3;
+  const hasMonitor     = c[2] === 3;
+  const hasPatent      = c[0] === 1 || c[3] === 0;
+
+  function archClass(v) { return v ? 'yes' : 'no'; }
+  function archVal(v, y, n) { return v ? y : n; }
+
+  const archHTML = `
+    <div class="arch-item ${archClass(hasCopyright)}">
+      <div class="ai-icon">©️</div>
+      <div class="ai-label">Copyright</div>
+      <div class="ai-value">${archVal(hasCopyright, 'Applied — written code files are protected from direct copying.', 'Not applied — written code lacks a formal copyright strategy.')}</div>
+    </div>
+    <div class="arch-item ${archClass(hasTradeSec)}">
+      <div class="ai-icon">🔒</div>
+      <div class="ai-label">Trade Secret</div>
+      <div class="ai-value">${archVal(hasTradeSec, 'Designated — algorithm logic and formulas protected without public disclosure.', 'Not designated — algorithm logic remains legally unprotected.')}</div>
+    </div>
+    <div class="arch-item ${archClass(hasNDA)}">
+      <div class="ai-icon">📝</div>
+      <div class="ai-label">NDAs</div>
+      <div class="ai-value">${archVal(hasNDA, 'In place — employees carry specific legal liability for unauthorized disclosure.', 'Not implemented — no specific legal accountability for AI asset disclosure.')}</div>
+    </div>
+    <div class="arch-item ${archClass(hasSegment)}">
+      <div class="ai-icon">🧩</div>
+      <div class="ai-label">Segmented Access</div>
+      <div class="ai-value">${archVal(hasSegment, 'Applied — no single developer holds complete knowledge of the full system.', 'Not applied — individuals can reconstruct the full algorithm from memory.')}</div>
+    </div>
+    <div class="arch-item ${archClass(hasMonitor)}">
+      <div class="ai-icon">📊</div>
+      <div class="ai-label">Activity Monitoring</div>
+      <div class="ai-value">${archVal(hasMonitor, 'Active — audit trail in place to detect and evidence unauthorized access.', 'Not active — no audit trail for unauthorized access or disclosure.')}</div>
+    </div>
+    <div class="arch-item ${hasPatent ? 'partial' : 'no'}">
+      <div class="ai-icon">📋</div>
+      <div class="ai-label">Patent Strategy</div>
+      <div class="ai-value">${archVal(hasPatent, 'Pursued — viable only for innovations proving specific technical improvements to computing.', 'Not pursued — appropriate when trade secret is the primary vehicle for algorithm protection.')}</div>
+    </div>`;
+
+  const dash = document.getElementById('dash');
+  dash.innerHTML = `
+    <div class="dash-card">
+      <div class="dash-top">
+        <div class="dt-eyebrow">IP Protection Audit · BUS3150</div>
+        <div class="dt-ring">
+          <div class="dtr-n">${total}</div>
+          <div class="dtr-d">/ 12</div>
+        </div>
+        <div class="dt-verdict ${vClass}">${verdict}</div>
+        <div class="dt-desc">${vDesc}</div>
+      </div>
+      <div class="dash-body">
+        <div class="dash-sec">
+          <div class="dash-sec-label">Decision Review</div>
+          <div class="review-list">${reviewHTML}</div>
+        </div>
+        <div class="dash-sec">
+          <div class="dash-sec-label">Protection Architecture Built</div>
+          <div class="arch-grid">${archHTML}</div>
+        </div>
+        <div class="dash-sec">
+          <button class="btn-restart" onclick="restartSim()">↺ Restart Simulation</button>
+        </div>
+      </div>
+    </div>`;
+
+  dash.style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ──────────────────────────────────────────────────────────────
+// RESTART
+// ──────────────────────────────────────────────────────────────
+function restartSim() {
+  state.stage     = 0;
+  state.scores    = [null, null, null, null];
+  state.choices   = [null, null, null, null];
+  state.tiers     = [null, null, null, null];
+  state.selected  = null;
+  state.submitted = false;
+
+  document.getElementById('dash').style.display = 'none';
+  document.getElementById('sim').style.display = 'block';
+
+  // Reset stepper + strip
+  for (let i = 0; i < 4; i++) {
+    const node = document.getElementById('stn-' + i);
+    const circ = document.getElementById('stc-' + i);
+    node.className = 'st-node' + (i === 0 ? ' active' : '');
+    circ.textContent = i + 1;
+    document.getElementById('ssb-' + i).className = 'ss-block';
+    if (i < 3) document.getElementById('stl-' + i).className = 'st-line';
+  }
+  document.getElementById('ss-total').textContent = '0 / 12';
+
+  renderStage();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
